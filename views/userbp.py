@@ -4,12 +4,21 @@ import numpy as np
 from datetime import datetime
 import pickle
 import pandas as pd
+import os
+import urllib.request
 
+MODEL_PATH = "Accident_model.pkl"
+MODEL_URL = "YOUR_DIRECT_DOWNLOAD_LINK"
+
+if not os.path.exists(MODEL_PATH):
+    print("Downloading model...")
+    urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+
+model = joblib.load(MODEL_PATH)
 
 user_bp = Blueprint('user_bp', __name__)
 
 # Load trained model and encoders
-model = joblib.load("Accident_model.pkl")
 encoders = joblib.load("label_encoder.pkl")
 feature_encoders = {
         col: encoders[col]
