@@ -6,13 +6,17 @@ import pickle
 import pandas as pd
 import os
 import urllib.request
+import gdown
 
 MODEL_PATH = "Accident_model.pkl"
-MODEL_URL = "YOUR_DIRECT_DOWNLOAD_LINK"
 
 if not os.path.exists(MODEL_PATH):
-    print("Downloading model...")
-    urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+    print("Downloading Accident_model.pkl from Google Drive...")
+    gdown.download(
+        "https://drive.google.com/uc?id=1DCsqomp2G2MD2izITOQtQ8PupVGQqz_d",
+        MODEL_PATH,
+        quiet=False
+    )
 
 model = joblib.load(MODEL_PATH)
 
