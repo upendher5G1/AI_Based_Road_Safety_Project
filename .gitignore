@@ -1,0 +1,15 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+# Datasource local storage ignored files
+/../../../../:\Btech Project\AccidentSeverityPrediction\.idea/dataSources/
+/dataSources.local.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+venv/
+__pycache__/
+*.pyc
+*.pkl
+.idea/
+.env
+Accident_model.pkl
