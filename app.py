@@ -2,13 +2,18 @@ from flask import *
 import views.adminbp, views.userbp
 import os
 import urllib.request
+import gdown
 
-MODEL_URL = "https://drive.google.com/uc?export=download&id=1DCsqomp2G2MD2izITOQtQ8PupVGQqz_d"
-MODEL_FILE = "Accident_model.pkl"
+MODEL_PATH = "Accident_model.pkl"
 
-if not os.path.exists(MODEL_FILE):
+if not os.path.exists(MODEL_PATH):
     print("Downloading model...")
-    urllib.request.urlretrieve(MODEL_URL, MODEL_FILE)
+    gdown.download(
+        "https://drive.google.com/uc?id=1DCsqomp2G2MD2izITOQtQ8PupVGQqz_d",
+        MODEL_PATH,
+        quiet=False
+    )
+
 app = Flask(__name__)
 
 app.secret_key = "abc"
